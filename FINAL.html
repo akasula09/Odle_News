@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odle Middle School Chronicle | 2026 Edition</title>
+    <style>
+        :root {
+            --sunset-orange: #ff6b35;
+            --sunset-glow: rgba(255, 107, 53, 0.2);
+            --deep-purple: #2b2b45;
+            --soft-bg: #f8f7fc;
+            --card-bg: #ffffff;
+            --text-main: #2d2d3a;
+            --accent-yellow: #ffbc42;
+            --accent-green: #2ec4b6;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--deep-purple), #4a3f75, var(--sunset-orange));
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem 2rem 1rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-yellow), var(--sunset-orange), var(--accent-green));
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-size: 1.25rem;
+            opacity: 0.95;
+        }
+
+        .owner-banner {
+            background: rgba(0, 0, 0, 0.25);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-top: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .date-badge {
+            display: inline-block;
+            background-color: var(--accent-yellow);
+            color: #333;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-left: 5px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 30px rgba(43, 43, 69, 0.06);
+            border-top: 5px solid var(--sunset-orange);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(43, 43, 69, 0.1);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--deep-purple);
+            font-size: 1.5rem;
+        }
+
+        .breaking {
+            border-top-color: #e63946;
+            background: linear-gradient(180deg, #fffcfc 0%, #ffffff 100%);
+        }
+
+        /* Working Poll Styles */
+        .poll-options label {
+            display: flex;
+            align-items: center;
+            background: #f4f3fa;
+            padding: 0.85rem 1rem;
+            margin: 0.6rem 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        .poll-options label:hover {
+            background: var(--sunset-glow);
+            border-color: var(--sunset-orange);
+        }
+
+        .poll-options input {
+            margin-right: 12px;
+            accent-color: var(--sunset-orange);
+            transform: scale(1.2);
+        }
+
+        .poll-btn {
+            margin-top: 1rem;
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--sunset-orange), #ff8e53);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .poll-btn:hover {
+            opacity: 0.9;
+        }
+
+        .poll-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Dropdown Story (Details/Summary) */
+        details.secret-archive {
+            background: #f4f3fa;
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin-top: 1rem;
+            border: 2px dashed #dcd8ec;
+            transition: background 0.2s;
+        }
+
+        details.secret-archive[open] {
+            background: #fff;
+            border-color: var(--sunset-orange);
+            border-style: solid;
+        }
+
+        summary {
+            font-weight: bold;
+            color: var(--deep-purple);
+            cursor: pointer;
+            outline: none;
+            font-size: 1.05rem;
+        }
+
+        summary:hover {
+            color: var(--sunset-orange);
+        }
+
+        .quote {
+            font-style: italic;
+            border-left: 4px solid var(--sunset-orange);
+            background: #fff9f5;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.2rem 0;
+            color: #444;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            background: var(--deep-purple);
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.3rem 0;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>⚡ The Odle Chronicle</h1>
+        <p>Unbiased, wildly exaggerated, and legendary student journalism.</p>
+        <div>
+            <div class="owner-banner">👑 Owner &amp; Editor-in-Chief: <strong>Aarav Kasula</strong></div>
+            <div class="date-badge">📅 Last Updated Wednesday, December 2nd 2026/div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            
+            <!-- Main Content Column -->
+            <main>
+                <!-- Breaking News: Ishaan -->
+                <div class="card breaking">
+                    <h2>Orchestra CONCERT </h2>
+                    <p><strong>BELLEVUE —</strong> The Odle Middle School Philharmonia and Debut Orchestra Concert shall happen on 12/2/2026. Results of the concert shall be released on Odle News after the concert.</p>
+                    <p>The concert is expected to be decent, with Debut doing.. below average on their rehearsal, but they have practiced. Philharmonia, however, shall undoubtedly perform incredibly.</p>
+                </div>
+
+                <!-- Academic Mystery: 4.1 Unweighted -->
+                <div class="card">
+                    <h2>📚 The 4.1 Unweighted GPA Mystery Baffles Odle Math Wizards</h2>
+                    <p>In a discovery that has completely broken the laws of academic physics, math department records show that exactly <strong>20 students</strong> have achieved a **4.1 unweighted GPA** this quarter.</p>
+                    <p>On a traditional 4.0 scale, educators are baffled. <em>"We don't even know how this is mathematically possible without curving P.E. or somehow getting extra credit for breathing,"</em> said one exhausted counselor.</p>
+                    
+                    <div class="quote">
+                        "I didn't even study for my history test, I just stared intensely at the paper and a 4.1 magically appeared on my report card." — Anonymous Odle 8th Grader
+                    </div>
+
+                    <!-- Dropdown Story -->
+                    <details class="secret-archive">
+                        <summary>🕵️‍♂️ Click to read classified faculty file (Secret Scoop)</summary>
+                        <p style="margin-top: 1rem;">According to leaked documents from the faculty lounge, teachers are considering offering extra credit if students can successfully explain why school Wi-Fi disconnects precisely two minutes before the bell rings.</p>
+                    </details>
+                </div>
+
+                <!-- Teacher Feature: Mr. Scott -->
+                <div class="card">
+                    <h2>🧪 Faculty Spotlight: How is Mr. Scott Still This Chill?</h2>
+                    <p>Science classrooms across Odle are chaotic ecosystems, but Room 204 remains an oasis of pure tranquility. Mr. Scott, widely acclaimed by students as <strong>the most chill science teacher in the Pacific Northwest</strong>, continues to defy stress.</p>
+                    <p>Even while students do work, Mr. Scott is always chill, just letting students watch magic school was as they work on their fun, engaging OneNote lessons..</p>
+                </div>
+            </main>
+
+            <!-- Sidebar -->
+            <aside>
+                <div class="card">
+                    <h2>📊 Odle Live Poll (2026)</h2>
+                    <p><strong>Where is Ishaan actually right now?</strong></p>
+                    
+                    <!-- Working Poll Form -->
+                    <form class="poll-options" id="pollForm">
+                        <label><input type="radio" name="poll" value="1" required> Speedrunning video games</label>
+                        <label><input type="radio" name="poll" value="2"> Stuck in Seattle traffic</label>
+                        <label><input type="radio" name="poll" value="3"> Eating infinite dim sum</label>
+                        <label><input type="radio" name="poll" value="4"> All of the above</label>
+                        <button type="submit" class="poll-btn" id="pollBtn">Vote!</button>
+                    </form>
+                    <p id="pollResult" style="text-align:center; font-weight:bold; color:var(--sunset-orange); margin-top:1rem; display:none;"></p>
+                </div>
+
+                <div class="card">
+                    <h2>📢 Lunch Menu Watch</h2>
+                    <p><strong>Today's Special:</strong> Super Garlic Bread™ (vegetarian) and Marinara Sauce.</p>
+                    <p><em>Survival Rate:</em> 90%.</p>
+                </div>
+
+                <div class="card">
+                    <h2>🏆 Weather Report</h2>
+                    <p><strong>Bellevue, WA:</strong> 52°F and classic 2026 drizzle. Perfect weather to stay inside and pretend you did your science homework.</p>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Odle Middle School Chronicle.</p>
+        <p>Owned, curated, and legally protected by <strong>Aarav Kasula</strong>.</p>
+    </footer>
+
+    <!-- Working Poll Script -->
+    <script>
+        const pollForm = document.getElementById('pollForm');
+        const pollBtn = document.getElementById('pollBtn');
+        const pollResult = document.getElementById('pollResult');
+
+        pollForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Lock form down
+            const radios = pollForm.querySelectorAll('input[type="radio"]');
+            radios.forEach(r => r.disabled = true);
+            pollBtn.style.display = 'none';
+            
+            // Show success message
+            pollResult.style.display = 'block';
+            pollResult.textContent = '🎉 Vote recorded! Thanks for making your voice heard, chief.';
+        });
+    </script>
+
+</body>
+</html>
