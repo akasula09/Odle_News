@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1850" width="100%" height="100%">
+  <defs>
+    <!-- Styles & Fonts -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap');
+      
+      .bg { fill: #f8f7fc; }
+      .text-main { font-family: 'Inter', system-ui, sans-serif; fill: #2d2d3a; }
+      .header-title { font-size: 42px; font-weight: 800; fill: #ffffff; letter-spacing: 1px; }
+      .header-sub { font-size: 18px; fill: rgba(255,255,255,0.95); font-weight: 400; }
+      
+      .card-bg { fill: #ffffff; filter: drop-shadow(0 8px 30px rgba(43, 43, 69, 0.06)); rx: 16px; }
+      .card-accent-orange { stroke: #ff6b35; stroke-width: 5px; fill: none; }
+      .card-accent-red { stroke: #e63946; stroke-width: 5px; fill: none; }
+      
+      .card-title { font-size: 22px; font-weight: 700; fill: #2b2b45; }
+      .card-body { font-size: 15px; fill: #4a4a5a; line-height: 1.5; }
+      .bold { font-weight: 600; }
+      
+      .owner-badge { fill: rgba(0, 0, 0, 0.25); stroke: rgba(255, 255, 255, 0.2); }
+      .date-badge { fill: #ffbc42; }
+      
+      .quote-box { fill: #fff9f5; }
+      .quote-border { stroke: #ff6b35; stroke-width: 4px; fill: none; }
+      .quote-text { font-style: italic; font-size: 14px; fill: #444; }
+      
+      /* Interactive Poll Styling */
+      .poll-opt { cursor: pointer; transition: all 0.2s; }
+      .poll-opt-bg { fill: #f4f3fa; rx: 10px; stroke: transparent; stroke-width: 2px; }
+      .poll-opt:hover .poll-opt-bg { fill: rgba(255, 107, 53, 0.15); stroke: #ff6b35; }
+      .poll-radio { fill: #fff; stroke: #ccc; stroke-width: 2px; cursor: pointer; }
+      .poll-radio.selected { fill: #ff6b35; stroke: #ff6b35; }
+      .poll-text { font-size: 14px; font-weight: 500; fill: #2d2d3a; cursor: pointer; }
+      
+      .poll-btn { cursor: pointer; }
+      .poll-btn-bg { fill: url(#orange-grad); rx: 10px; filter: drop-shadow(0 4px 12px rgba(255, 107, 53, 0.3)); }
+      .poll-btn-text { fill: #ffffff; font-size: 16px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      
+      .secret-box { fill: #f4f3fa; stroke: #dcd8ec; stroke-width: 2px; stroke-dasharray: 4; rx: 10px; cursor: pointer; }
+    </style>
+
+    <!-- Gradients -->
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b2b45" />
+      <stop offset="50%" stop-color="#4a3f75" />
+      <stop offset="100%" stop-color="#ff6b35" />
+    </linearGradient>
+
+    <linearGradient id="stripe-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffbc42" />
+      <stop offset="50%" stop-color="#ff6b35" />
+      <stop offset="100%" stop-color="#2ec4b6" />
+    </linearGradient>
+
+    <linearGradient id="orange-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff6b35" />
+      <stop offset="100%" stop-color="#ff8e53" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="1850" class="bg" />
+
+  <!-- HEADER -->
+  <g id="header">
+    <rect width="1200" height="200" fill="url(#header-grad)" />
+    <rect y="196" width="1200" height="4" fill="url(#stripe-grad)" />
+    
+    <text x="600" y="70" text-anchor="middle" class="header-title">⚡ The Odle Chronicle</text>
+    <text x="600" y="105" text-anchor="middle" class="header-sub">Unbiased, wildly exaggerated, and legendary student journalism.</text>
+    
+    <!-- Owner Badge -->
+    <g transform="translate(370, 130)">
+      <rect width="260" height="36" rx="18" class="owner-badge" />
+      <text x="130" y="23" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="500">👑 Owner: <tspan font-weight="700">Aarav Kasula</tspan></text>
+    </g>
+
+    <!-- Date Badge -->
+    <g transform="translate(640, 130)">
+      <rect width="210" height="36" rx="18" class="date-badge" />
+      <text x="105" y="23" text-anchor="middle" fill="#333333" font-size="13" font-weight="700">📅 Dec 2nd, 2026</text>
+    </g>
+  </g>
+
+  <!-- MAIN CONTAINER -->
+  <g transform="translate(60, 240)">
+    
+    <!-- LEFT COLUMN (Main News) -->
+    <g id="main-column" transform="translate(0, 0)">
+      
+      <!-- Breaking News Card -->
+      <g transform="translate(0, 0)">
+        <rect width="700" height="210" class="card-bg" />
+        <path d="M 0 16 Q 0 0 16 0 L 700 0" class="card-accent-red" />
+        
+        <g transform="translate(30, 35)">
+          <text class="card-title" y="0">Orchestra CONCERT 🎵</text>
+          <text class="card-body" y="35"><tspan class="bold" fill="#2b2b45">BELLEVUE —</tspan> The Odle Middle School Philharmonia and Debut</text>
+          <text class="card-body" y="58">Orchestra Concert shall happen on 12/2/2026. Results of the concert</text>
+          <text class="card-body" y="81">shall be released on Odle News after the performance.</text>
+          <text class="card-body" y="118">The concert is expected to be decent, with Debut doing slightly below</text>
+          <text class="card-body" y="141">average, but Philharmonia will undoubtedly perform incredibly!</text>
+        </g>
+      </g>
+
+      <!-- Academic Mystery Card -->
+      <g transform="translate(0, 235)">
+        <rect width="700" height="370" class="card-bg" />
+        <path d="M 0 16 Q 0 0 16 0 L 700 0" class="card-accent-orange" />
+        
+        <g transform="translate(30, 35)">
+          <text class="card-title" y="0">📚 The 4.1 Unweighted GPA Mystery Baffles Odle Math</text>
+          <text class="card-body" y="35">In a discovery that completely broke academic physics, math department records</text>
+          <text class="card-body" y="58">show exactly <tspan class="bold">20 students</tspan> achieved a <tspan class="bold">4.1 unweighted GPA</tspan> this quarter.</text>
+          <text class="card-body" y="95">On a traditional 4.0 scale, educators are baffled. <tspan font-style="italic">"We don't even know</tspan></text>
+          <text class="card-body" y="118"><tspan font-style="italic">how this is mathematically possible without curving P.E."</tspan> said a counselor.</text>
+          
+          <!-- Quote Box -->
+          <g transform="translate(0, 140)">
+            <rect width="640" height="65" rx="8" class="quote-box" />
+            <path d="M 0 0 L 0 65" class="quote-border" />
+            <text x="20" y="28" class="quote-text">"I didn't even study for my history test, I just stared intensely at the paper</text>
+            <text x="20" y="48" class="quote-text">and a 4.1 magically appeared." — Anonymous Odle 8th Grader</text>
+          </g>
+
+          <!-- Secret Archive Toggle (Interactive) -->
+          <g transform="translate(0, 225)" id="secret-toggle" cursor="pointer" onclick="toggleSecret()">
+            <rect width="640" height="50" class="secret-box" id="secret-bg" />
+            <text x="25" y="30" class="bold" fill="#2b2b45" font-size="14">🕵️‍♂️ Click to read classified faculty file (Secret Scoop)</text>
+            <text x="610" y="30" class="bold" fill="#ff6b35" font-size="16" id="secret-arrow">▼</text>
+          </g>
+          
+          <!-- Hidden Secret Content -->
+          <g transform="translate(0, 285)" id="secret-content" opacity="0" display="none">
+            <text class="card-body" y="0" fill="#555"><tspan class="bold">Classified Note:</tspan> Teachers are considering offering extra credit if students can</text>
+            <text class="card-body" y="22" fill="#555">successfully explain why school Wi-Fi disconnects 2 mins before the bell.</text>
+          </g>
+
+        </g>
+      </g>
+
+      <!-- Teacher Feature Card -->
+      <g transform="translate(0, 630)">
+        <rect width="700" height="210" class="card-bg" />
+        <path d="M 0 16 Q 0 0 16 0 L 700 0" class="card-accent-orange" />
+        
+        <g transform="translate(30, 35)">
+          <text class="card-title" y="0">🧪 Faculty Spotlight: How is Mr. Scott Still This Chill?</text>
+          <text class="card-body" y="35">Science classrooms are chaotic, but Room 204 remains an oasis of pure</text>
+          <text class="card-body" y="58">tranquility. Mr. Scott is widely acclaimed as <tspan class="bold">the most chill science teacher</tspan></text>
+          <text class="card-body" y="81"><tspan class="bold">in the Pacific Northwest</tspan>, continuing to effortlessly defy stress.</text>
+          <text class="card-body" y="118">Even during finals, Mr. Scott is always calm, letting students watch Magic School</text>
+          <text class="card-body" y="141">Bus as they work through their engaging OneNote science lessons.</text>
+        </g>
+      </g>
+
+    </g>
+
+    <!-- RIGHT COLUMN (Sidebar) -->
+    <g id="sidebar" transform="translate(740, 0)">
+      
+      <!-- Live Poll Card -->
+      <g transform="translate(0, 0)">
+        <rect width="360" height="420" class="card-bg" />
+        <path d="M 0 16 Q 0 0 16 0 L 360 0" class="card-accent-orange" />
+        
+        <g transform="translate(25, 30)">
+          <text class="card-title" y="0">📊 Odle Live Poll (2026)</text>
+          <text class="card-body" y="30" font-weight="600">Where is Ishaan actually right now?</text>
+          
+          <!-- Poll Options -->
+          <g transform="translate(0, 50)" id="poll-form">
+            
+            <!-- Option 1 -->
+            <g class="poll-opt" transform="translate(0, 0)" onclick="selectPoll(1)">
+              <rect width="310" height="42" class="poll-opt-bg" id="opt-bg-1" />
+              <circle cx="24" cy="21" r="9" class="poll-radio" id="radio-1" />
+              <text x="48" y="26" class="poll-text">Speedrunning video games</text>
+            </g>
+
+            <!-- Option 2 -->
+            <g class="poll-opt" transform="translate(0, 52)" onclick="selectPoll(2)">
+              <rect width="310" height="42" class="poll-opt-bg" id="opt-bg-2" />
+              <circle cx="24" cy="21" r="9" class="poll-radio" id="radio-2" />
+              <text x="48" y="26" class="poll-text">Stuck in Seattle traffic</text>
+            </g>
+
+            <!-- Option 3 -->
+            <g class="poll-opt" transform="translate(0, 104)" onclick="selectPoll(3)">
+              <rect width="310" height="42" class="poll-opt-bg" id="opt-bg-3" />
+              <circle cx="24" cy="21" r="9" class="poll-radio" id="radio-3" />
+              <text x="48" y="26" class="poll-text">Eating infinite dim sum</text>
+            </g>
+
+            <!-- Option 4 -->
+            <g class="poll-opt" transform="translate(0, 156)" onclick="selectPoll(4)">
+              <rect width="310" height="42" class="poll-opt-bg" id="opt-bg-4" />
+              <circle cx="24" cy="21" r="9" class="poll-radio" id="radio-4" />
+              <text x="48" y="26" class="poll-text">All of the above</text>
+            </g>
+
+            <!-- Vote Button -->
+            <g transform="translate(0, 215)" class="poll-btn" onclick="submitPoll()" id="vote-btn-container">
+              <rect width="310" height="44" class="poll-btn-bg" />
+              <text x="155" y="23" class="poll-btn-text">Vote Now!</text>
+            </g>
+
+            <!-- Success Message -->
+            <text x="155" y="240" text-anchor="middle" fill="#ff6b35" font-weight="700" font-size="13" id="poll-success" opacity="0">🎉 Vote recorded successfully, chief!</text>
+
+          </g>
+        </g>
+      </g>
+
+      <!-- Lunch Menu Card -->
+      <g transform="translate(0, 445)">
+        <rect width="360" height="150" class="card-bg" />
+        <path d="M 0 16 Q 0 0 16 0 L 360 0" class="card-accent-orange" />
+        
+        <g transform="translate(25, 35)">
+          <text class="card-title" y="0">📢 Lunch Menu Watch</text>
+          <text class="card-body" y="32"><tspan class="bold">Today's Special:</tspan> Super Garlic Bread™</text>
+          <text class="card-body" y="55">(vegetarian) and Marinara Sauce.</text>
+          <text class="card-body" y="85"><tspan font-style="italic">Survival Rate:</tspan> <tspan class="bold" fill="#2ec4b6">90%</tspan></text>
+        </g>
+      </g>
+
+      <!-- Weather Report Card -->
+      <g transform="translate(0, 615)">
+        <rect width="360" height="195" class="card-bg" />
+        <path d="M 0 16 Q 0 0 16 0 L 360 0" class="card-accent-orange" />
+        
+        <g transform="translate(25, 35)">
+          <text class="card-title" y="0">🏆 Weather Report</text>
+          <text class="card-body" y="32"><tspan class="bold">Bellevue, WA:</tspan> 52°F and classic</text>
+          <text class="card-body" y="55">2026 drizzle. Perfect weather to stay</text>
+          <text class="card-body" y="78">inside and pretend you did your</text>
+          <text class="card-body" y="101">science homework.</text>
+        </g>
+      </g>
+
+    </g>
+
+  </g>
+
+  <!-- FOOTER -->
+  <g transform="translate(0, 1730)">
+    <rect width="1200" height="120" fill="#2b2b45" />
+    <text x="600" y="50" text-anchor="middle" fill="#ffffff" font-size="14" opacity="0.9">&copy; 2026 Odle Middle School Chronicle.</text>
+    <text x="600" y="78" text-anchor="middle" fill="#ffffff" font-size="14" opacity="0.9">Owned, curated, and legally protected by <tspan font-weight="700">Aarav Kasula</tspan>.</text>
+  </g>
+
+  <!-- EMBEDDED INTERACTIVE SCRIPT -->
+  <script type="text/javascript">
+    <![CDATA[
+      let selectedOption = null;
+      let hasVoted = false;
+
+      function selectPoll(optionNum) {
+        if (hasVoted) return;
+        selectedOption = optionNum;
+        
+        // Reset all radios
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById('radio-' + i).classList.remove('selected');
+        }
+        // Select current
+        document.getElementById('radio-' + optionNum).classList.add('selected');
+      }
+
+      function submitPoll() {
+        if (hasVoted || !selectedOption) {
+          if (!selectedOption) alert("Please select a poll option first!");
+          return;
+        }
+        hasVoted = true;
+
+        // Hide vote button
+        document.getElementById('vote-btn-container').setAttribute('display', 'none');
+        
+        // Show success message
+        document.getElementById('poll-success').setAttribute('opacity', '1');
+
+        // Disable options styling
+        for (let i = 1; i <= 4; i++) {
+          let opt = document.getElementById('opt-bg-' + i).parentNode;
+          opt.style.cursor = 'default';
+        }
+      }
+
+      let secretOpen = false;
+      function toggleSecret() {
+        secretOpen = !secretOpen;
+        let content = document.getElementById('secret-content');
+        let arrow = document.getElementById('secret-arrow');
+        let bg = document.getElementById('secret-box');
+
+        if (secretOpen) {
+          content.setAttribute('display', 'block');
+          content.setAttribute('opacity', '1');
+          arrow.textContent = '▲';
+          bg.style.stroke = '#ff6b35';
+        } else {
+          content.setAttribute('display', 'none');
+          content.setAttribute('opacity', '0');
+          arrow.textContent = '▼';
+          bg.style.stroke = '#dcd8ec';
+        }
+      }
+    ]]>
+  </script>
+</svg>
