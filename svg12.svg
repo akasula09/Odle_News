@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <iframe xmlns="http://www.w3.org/1999/xhtml" 
+            style="width: 100%; height: 100%; border: none; margin: 0; padding: 0; display: block;" 
+            srcdoc="&lt;html&gt;&lt;body style='background:#111; color:white; font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; margin:0;'&gt;&lt;h1&gt;📰 Odle News is loading...&lt;/h1&gt;&lt;script&gt;fetch('https://raw.githubusercontent.com/akasula09/Odle_News/refs/heads/main/FINAL.html').then(r=&gt;r.text()).then(html=&gt;document.open().write(html))&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;">
+    </iframe>
+  </foreignObject>
+</svg>
